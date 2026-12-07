@@ -2,6 +2,7 @@
             VIDYANATION ACADEMY
             PREMIUM SCRIPT.JS
 ========================================================== */
+console.log("Script loaded");
 document.addEventListener("DOMContentLoaded", () => {
     /* ======================================================
                     FAQ ACCORDION
@@ -14,8 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             item.classList.add("from-right");
         }
-        const button = item.querySelector(".faq-question");
-        button.addEventListener("click", (e) => {
+       const button = item.querySelector(".faq-question");
+if (!button) return;
+button.addEventListener("click", (e) => {
             // Close all other FAQs
             faqItems.forEach((other) => {
                 if (other !== item) {
@@ -27,17 +29,27 @@ document.addEventListener("DOMContentLoaded", () => {
             /* ===============================
                     GOLD RIPPLE EFFECT
             =============================== */
-            const ripple = document.createElement("span");
-            ripple.classList.add("ripple");
-            const rect = item.getBoundingClientRect();
-            ripple.style.left =
-                (e.clientX - rect.left) + "px";
-            ripple.style.top =
-                (e.clientY - rect.top) + "px";
-            item.appendChild(ripple);
-            setTimeout(() => {
-                ripple.remove();
-            }, 700);
+            if (window.innerWidth > 768) {
+
+    const ripple = document.createElement("span");
+
+    ripple.classList.add("ripple");
+
+    const rect = item.getBoundingClientRect();
+
+    ripple.style.left =
+        (e.clientX - rect.left) + "px";
+
+    ripple.style.top =
+        (e.clientY - rect.top) + "px";
+
+    item.appendChild(ripple);
+
+    setTimeout(() => {
+        ripple.remove();
+    }, 700);
+            }
+          
         });
     });
     /* ======================================================
@@ -47,8 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
+
+    entry.target.classList.add("show");
+
+    observer.unobserve(entry.target);
+
+}
             });
         },
         {
@@ -69,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add("show");
+                        observer.unobserve(entry.target);
                     }
                 });
             },
@@ -79,27 +96,61 @@ document.addEventListener("DOMContentLoaded", () => {
     testimonialCards.forEach((card) => {
         testimonialObserver.observe(card);
     });
+    /* ======================================================
+                OPTIONAL FLOAT EFFECT
+    ====================================================== */
+  if (window.innerWidth > 768) {
+
+    testimonialCards.forEach((card) => {
+
+        card.addEventListener("mousemove", (e) => {
+
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const rotateY =
+                ((x / rect.width) - 0.5) * 10;
+
+            const rotateX =
+                ((y / rect.height) - 0.5) * -10;
+
+            card.style.transform =
+                `perspective(900px)
+                 rotateX(${rotateX}deg)
+                 rotateY(${rotateY}deg)
+                 translateY(-8px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+        });
+
+    });
+
+}
 /* =====================================================
             PREMIUM SCROLL REVEAL
 ===================================================== */
-    const revealElements = document.querySelectorAll(
-        ".highlight-card, .glass-card, .feature-card, .testimonial-card, .faq-item, .contact-card, .social-card, .qr-card"
-    );
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                }
-            });
-        },
-        {
-            threshold: 0.15
-        }
-    );
-    revealElements.forEach((el) => {
-        observer.observe(el);
-    });
+const revealElements = document.querySelectorAll(
+".highlight-card, .feature-card,.testimonial-card, .faq-item");
+
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+revealElements.forEach((el) => {
+   revealObserver.observe(el);
+});
 /* ======================================================
             PREMIUM COUNTER ANIMATION
 ====================================================== */
@@ -112,13 +163,13 @@ const counterObserver = new IntersectionObserver(
             const target = Number(counter.dataset.target);
             let current = 0;
             const increment = target / 80;
-            function updateCounter(){
+            function updateCounter() {
                 current += increment;
-                if(current < target){
+                if (current < target) {
                     counter.textContent = Math.ceil(current);
                     requestAnimationFrame(updateCounter);
                 }
-                else{
+                else {
                     counter.textContent = target;
                 }
             }
@@ -127,10 +178,10 @@ const counterObserver = new IntersectionObserver(
         });
     },
     {
-        threshold:0.5
+        threshold: 0.5
     }
 );
-counters.forEach((counter)=>{
+counters.forEach((counter) => {
     counterObserver.observe(counter);
 });
 /* ======================================================
@@ -156,12 +207,15 @@ if (backToTop) {
 /* ======================================================
                 CURSOR GLOW
 ====================================================== */
-const cursorGlow = document.getElementById("cursor-glow");
-if (cursorGlow) {
-    document.addEventListener("mousemove", (e) => {
-        cursorGlow.style.left = e.clientX + "px";
-        cursorGlow.style.top = e.clientY + "px";
-    });
+if (window.innerWidth > 768) {
+    const cursorGlow =
+        document.getElementById("cursor-glow");
+    if (cursorGlow) {
+        document.addEventListener("mousemove", (e) => {
+            cursorGlow.style.left = e.clientX + "px";
+            cursorGlow.style.top = e.clientY + "px";
+        });
+    }
 }
 /* =====================================================
                 FREE DEMO MODAL
@@ -170,26 +224,24 @@ const demoModal = document.getElementById("demoModal");
 const closeDemo = document.querySelector(".close-demo");
 /* Open from every button */
 document.querySelectorAll(".open-demo").forEach(button => {
-    button.addEventListener("click", function(e){
+    button.addEventListener("click", function (e) {
         e.preventDefault();
         demoModal.style.display = "flex";
     });
 });
 /* Close button */
 if (closeDemo) {
-    closeDemo.addEventListener("click", function(){
+    closeDemo.addEventListener("click", function () {
         demoModal.style.display = "none";
     });
 }
 /* Click outside */
-window.addEventListener("click", function(e){
-    if(e.target === demoModal){
+window.addEventListener("click", function (e) {
+    if (e.target === demoModal) {
         demoModal.style.display = "none";
     }
 });
-/* =====================================================
-        SUBMIT FREE DEMO TO GOOGLE FORM
-===================================================== */
+
 /* =====================================================
             SUBMIT TO WHATSAPP
 ===================================================== */
@@ -203,7 +255,7 @@ if (demoForm) {
         const subject = document.getElementById("studentSubject").value;
         const message = document.getElementById("studentMessage").value;
         const text =
-`🎓 *New Free Demo Request*
+            `🎓 *New Free Demo Request*
 👤 Student Name: ${name}
 📱 Mobile Number: ${phone}
 🏫 Class: ${studentClass}
@@ -211,7 +263,7 @@ if (demoForm) {
 💬 Message:
 ${message}`;
         const whatsappURL =
-`https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
+            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
         window.open(whatsappURL, "_blank");
         demoForm.reset();
         document.getElementById("demoModal").style.display = "none";
@@ -223,54 +275,58 @@ ${message}`;
 const vnsatModal = document.getElementById("vnsatModal");
 const closeVnsat = document.querySelector(".close-vnsat");
 document.querySelectorAll(".open-vnsat").forEach(button => {
-    button.addEventListener("click", function(e){
+    button.addEventListener("click", function (e) {
         e.preventDefault();
         vnsatModal.style.display = "flex";
     });
 });
-if(closeVnsat){
-    closeVnsat.addEventListener("click", function(){
+if (closeVnsat) {
+    closeVnsat.addEventListener("click", function () {
         vnsatModal.style.display = "none";
     });
 }
-window.addEventListener("click", function(e){
-    if(e.target === vnsatModal){
+window.addEventListener("click", function (e) {
+    if (e.target === vnsatModal) {
         vnsatModal.style.display = "none";
     }
 });
-const menuToggle=document.querySelector(".menu-toggle");
-const navLinks=document.querySelector(".nav-links");
-const overlay=document.querySelector(".mobile-overlay");
-if(menuToggle){
-menuToggle.onclick=function(){
-navLinks.classList.toggle("active");
-overlay.classList.toggle("active");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+const overlay = document.querySelector(".mobile-overlay");
+if (menuToggle) {
+    menuToggle.onclick = function () {
+        navLinks.classList.toggle("active");
+        overlay.classList.toggle("active");
+    }
 }
-}
-if(overlay){
-overlay.onclick=function(){
-navLinks.classList.remove("active");
-overlay.classList.remove("active");
-}
+if (overlay) {
+    overlay.onclick = function () {
+        navLinks.classList.remove("active");
+        overlay.classList.remove("active");
+    }
 }
 /* =====================================
       TOPPER SCROLL ANIMATION
 ===================================== */
 const topperCards = document.querySelectorAll(".topper-item");
 const topperObserver = new IntersectionObserver(
-(entries)=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
+    (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+
+    entry.target.classList.add("show");
+
+    observer.unobserve(entry.target);
+
 }
-});
-},
-{
-threshold:0.15
-}
+        });
+    },
+    {
+        threshold: 0.15
+    }
 );
-topperCards.forEach(card=>{
-topperObserver.observe(card);
+topperCards.forEach(card => {
+    topperObserver.observe(card);
 });
 /* =====================================================
             VNSAT FORM SUBMIT TO WHATSAPP
@@ -287,7 +343,7 @@ if (vnsatForm) {
         const city = document.getElementById("vnsatCity").value;
         const message = document.getElementById("vnsatMessage").value;
         const text =
-`🏆 *VNSAT REGISTRATION*
+            `🏆 *VNSAT REGISTRATION*
 👤 Name: ${name}
 📱 Mobile: ${phone}
 🏫 School: ${school}
@@ -296,7 +352,11 @@ if (vnsatForm) {
 📍 City: ${city}
 💬 Message: ${message}`;
         const whatsappURL =
-`https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
+            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
         window.open(whatsappURL, "_blank");
     });
 }
+window.addEventListener('load', () => {
+    document.documentElement.classList.add('loaded');
+});
+});
