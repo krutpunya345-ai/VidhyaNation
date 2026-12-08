@@ -2,7 +2,6 @@
    VIDYANATION ACADEMY 2.0
    STYLE.CSS - PART 1
 ===================================================== */
-
 /* RESET */
 * {
     margin: 0;
@@ -94,7 +93,6 @@ body {
     opacity: .02;
     top: -120px;
     left: -80px;
-   
 }
 .glow2 {
     width: 300px;
@@ -103,7 +101,6 @@ body {
     opacity: .02;
     right: -120px;
     top: 100px;
-
 }
 .glow3 {
     width: 280px;
@@ -112,7 +109,6 @@ body {
     opacity: .02;
     bottom: -100px;
     left: 40%;
-  
 }
 @keyframes floatGlow1 {
     from {
@@ -605,7 +601,6 @@ section {
     }
     .section-title h2 {
            font-size: clamp(2rem, 5vw, 3.2rem);
-
     }
 }
 @media(max-width:900px) {
@@ -665,6 +660,7 @@ section {
     position: absolute;
     width: 160%;
     height: 2px;
+    left: 0;
     background:
         linear-gradient(90deg,
             transparent,
@@ -689,10 +685,10 @@ section {
 }
 @keyframes moveChart {
     0% {
-        left: -100%;
+        translate: -62.5% 0;
     }
     100% {
-        left: 100%;
+        translate: 62.5% 0;
     }
 }
 .candles {
@@ -803,25 +799,26 @@ section {
 }
 .commerce-text {
     display: inline-block;
-    overflow: hidden;
     white-space: nowrap;
-    border-right: 3px solid #FBBF24;
-    width: 0;
-    animation:
-        typing 3s steps(22, end) forwards,
-        blink .7s step-end infinite;
+}
+@media (min-width: 769px)
+and (prefers-reduced-motion: no-preference) {
+    .commerce-text {
+        animation: typing 2s steps(16, end);
+    }
 }
 @keyframes typing {
     from {
-        width: 0;
+        clip-path: inset(0 100% 0 0);
     }
     to {
-        width: 100%;
+        clip-path: inset(0 0 0 0);
     }
 }
-@keyframes blink {
-    50% {
-        border-color: transparent;
+@media (max-width: 768px) {
+    .commerce-text {
+        animation: none;
+        white-space: normal;
     }
 }
 /* =====================================================
@@ -1612,7 +1609,6 @@ body {
 .close-demo:hover {
     transform: rotate(90deg);
     color: #ffffff;
-
 }
 .demo-modal.active {
     display: flex;
@@ -1620,7 +1616,6 @@ body {
 .demo-modal-content {
     z-index: 100000;
 }
-
 /* ===========================================
                 FORM
 =========================================== */
@@ -2535,7 +2530,6 @@ body {
     .demo-modal-content p {
         font-size: .95rem;
     }
-    
 }
 @media(max-width:480px) {
     .demo-modal-content {
@@ -2801,27 +2795,22 @@ form select option {
     }
 }
 /* MOBILE MODAL FIX */
-
 .demo-modal,
 #vnsatModal {
     z-index: 999999 !important;
 }
-
 .demo-modal-content,
 .vnsat-modal-content {
     position: relative;
     z-index: 1000000 !important;
 }
-
 @media (max-width:768px) {
-
     .demo-modal,
     #vnsatModal {
         align-items: flex-start !important;
         overflow-y: auto;
         padding-top: 80px;
     }
-
     .demo-modal-content,
     .vnsat-modal-content {
         width: 95% !important;
@@ -2830,14 +2819,12 @@ form select option {
     }
 }
 @media(max-width:768px){
-
     .particle,
     .floating-symbol,
     .chart-line,
     .candles{
         display:none;
     }
-
 }
 .highlights,
 .about-section,
@@ -2850,7 +2837,7 @@ form select option {
 .vnsat-section,
 .journey-section {
     content-visibility: auto;
-    contain-intrinsic-size: 1000px;
+    contain-intrinsic-size: auto 1000px;
 }
     .hero-logo,
     .student-avatar,
@@ -2892,11 +2879,9 @@ form select option {
     }
 }
 @media (max-width:768px){
-
     .ripple{
         display:none !important;
     }
-
 }
 @media (max-width:768px){
     .glow,
@@ -2916,10 +2901,8 @@ form select option {
     .faq-section::after{
         display:none !important;
     }
-
 }
 @media (max-width:768px){
-
     .navbar,
     .highlight-card,
     .glass-card,
@@ -2965,5 +2948,41 @@ form select option {
     .demo-modal{
         backdrop-filter:none;
         -webkit-backdrop-filter:none;
+    }
+}
+@media (max-width: 768px) {
+    .hero-words .word,
+    .hero-words .separator {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+/* PERMANENT DESKTOP PERFORMANCE OPTIMIZATION */
+
+@media (min-width: 769px) {
+
+    .commerce-text {
+        animation: none !important;
+        clip-path: none !important;
+        width: auto;
+        border-right: none;
+        opacity: 1;
+    }
+
+    .hero-logo {
+        animation: none !important;
+    }
+
+    .animated-background .glow,
+    .animated-background .floating-symbol,
+    .animated-background .chart-line,
+    .animated-background .particle,
+    .animated-background .candles {
+        display: none !important;
+    }
+
+    #cursor-glow {
+        display: none !important;
     }
 }

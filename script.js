@@ -2,7 +2,6 @@
             VIDYANATION ACADEMY
             PREMIUM SCRIPT.JS
 ========================================================== */
-console.log("Script loaded");
 document.addEventListener("DOMContentLoaded", () => {
     /* ======================================================
                     FAQ ACCORDION
@@ -52,28 +51,7 @@ button.addEventListener("click", (e) => {
           
         });
     });
-    /* ======================================================
-                FAQ SCROLL REVEAL
-    ====================================================== */
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-
-    entry.target.classList.add("show");
-
-    observer.unobserve(entry.target);
-
-}
-            });
-        },
-        {
-            threshold: 0.15
-        }
-    );
-    faqItems.forEach((item) => {
-        observer.observe(item);
-    });
+   
     /* ======================================================
             TESTIMONIAL CARD REVEAL
     ====================================================== */
@@ -155,35 +133,39 @@ revealElements.forEach((el) => {
             PREMIUM COUNTER ANIMATION
 ====================================================== */
 const counters = document.querySelectorAll(".counter");
-const counterObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const counter = entry.target;
-            const target = Number(counter.dataset.target);
-            let current = 0;
-            const increment = target / 80;
-            function updateCounter() {
-                current += increment;
-                if (current < target) {
-                    counter.textContent = Math.ceil(current);
-                    requestAnimationFrame(updateCounter);
+
+if (window.innerWidth <= 768) {
+    counters.forEach(counter => {
+        counter.textContent = counter.dataset.target;
+    });
+} else {
+    const counterObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+                let current = 0;
+                const increment = target / 40;
+                function updateCounter() {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
                 }
-                else {
-                    counter.textContent = target;
-                }
-            }
-            updateCounter();
-            counterObserver.unobserve(counter);
-        });
-    },
-    {
-        threshold: 0.5
-    }
-);
-counters.forEach((counter) => {
-    counterObserver.observe(counter);
-});
+                updateCounter();
+                counterObserver.unobserve(counter);
+            });
+        },
+        { threshold: 0.5 }
+    );
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+}
 /* ======================================================
                 BACK TO TOP
 ====================================================== */
@@ -204,19 +186,7 @@ if (backToTop) {
         });
     });
 }
-/* ======================================================
-                CURSOR GLOW
-====================================================== */
-if (window.innerWidth > 768) {
-    const cursorGlow =
-        document.getElementById("cursor-glow");
-    if (cursorGlow) {
-        document.addEventListener("mousemove", (e) => {
-            cursorGlow.style.left = e.clientX + "px";
-            cursorGlow.style.top = e.clientY + "px";
-        });
-    }
-}
+
 /* =====================================================
                 FREE DEMO MODAL
 ===================================================== */
@@ -316,8 +286,7 @@ const topperObserver = new IntersectionObserver(
 
     entry.target.classList.add("show");
 
-    observer.unobserve(entry.target);
-
+    topperObserver.unobserve(entry.target);
 }
         });
     },
