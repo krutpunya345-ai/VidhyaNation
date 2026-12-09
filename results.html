@@ -53,6 +53,7 @@
         </div>
     </nav>
 </header>
+<main>
 <!-- =====================================================
                     RESULTS HERO
 ===================================================== -->
@@ -285,6 +286,7 @@
         </div>
     </div>
 </section>
+</main>
 <div id="demoModal" class="demo-modal">
  <div class="demo-modal-content">
         <span class="close-demo">&times;</span>
@@ -292,44 +294,78 @@
         <p>
             Fill in your details and we'll connect with you shortly.
         </p>
-        <form id="demoForm">
-            <input
-                type="text"
-                id="studentName"
-                placeholder="Student Name"
-                required
-            >
-            <input
-                type="tel"
-                id="studentPhone"
-                placeholder="Mobile Number"
-                required
-            >
-            <select id="studentClass">
-                <option>Class 11 Commerce</option>
-                <option>Class 12 Commerce</option>
-                <option>B.Com</option>
-                <option>CA Foundation</option>
-            </select>
-            <select id="studentSubject">
-                <option>Accountancy</option>
-                <option>Business Studies</option>
-                <option>Applied Mathematics</option>
-                <option>Economics</option>
-                <option>Entrepreneurship</option>
-            </select>
-            <textarea
-                id="studentMessage"
-                rows="4"
-                placeholder="Message (Optional)"
-            ></textarea>
-            <button
-                type="submit"
-                class="submit-demo-btn"
-            >
-                Submit
-            </button>
-        </form>
+        
+<form id="demoForm"
+    action="https://docs.google.com/forms/d/e/1FAIpQLSci-dDz8dLqPxH8IEhwF71nme-Iie08_Y2kfCQ4XjzbA3MBSA/formResponse"
+    method="POST">
+
+    <input
+        type="text"
+        id="studentName"
+        name="entry.160795722"
+        placeholder="Student Name"
+        required>
+
+    <input
+        type="tel"
+        id="studentPhone"
+        name="entry.1277756460"
+        placeholder="Mobile Number"
+        required>
+
+    <select id="studentClass"
+        name="entry.2103548784"
+        required>
+
+        <option value="">Select Class</option>
+        <option value="Class 11 Commerce">
+            Class 11 Commerce
+        </option>
+        <option value="Class 12 Commerce">
+            Class 12 Commerce
+        </option>
+        <option value="CA Foundation">
+            CA Foundation
+        </option>
+    </select>
+
+    <select id="studentSubject"
+        name="entry.1494188143"
+        required>
+
+        <option value="">Select Subject</option>
+        <option value="Accountancy">
+            Accountancy
+        </option>
+        <option value="Business Studies">
+            Business Studies
+        </option>
+        <option value="Economics">
+            Economics
+        </option>
+        <option value="Applied Mathematics">
+            Applied Mathematics
+        </option>
+        <option value="Entrepreneurship">
+            Entrepreneurship
+        </option>
+        <option value="All Subjects">
+            All Subjects
+        </option>
+    </select>
+
+    <textarea
+        id="studentMessage"
+        name="entry.171337746"
+        rows="4"
+        placeholder="Additional Message (Optional)"></textarea>
+
+    <button type="submit" class="submit-demo-btn">
+        🚀 Book Free Demo
+    </button>
+
+</form>
+
     </div>
 </div>
 <div id="vnsatModal" class="demo-modal">
