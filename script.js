@@ -77,7 +77,7 @@ button.addEventListener("click", (e) => {
     /* ======================================================
                 OPTIONAL FLOAT EFFECT
     ====================================================== */
-  if (window.innerWidth > 768) {
+ if (window.matchMedia("(min-width: 769px)").matches) {
 
     testimonialCards.forEach((card) => {
 
