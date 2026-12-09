@@ -212,29 +212,26 @@ window.addEventListener("click", function (e) {
     }
 });
 
-/* =====================================================
-            SUBMIT TO WHATSAPP
-===================================================== */
+/* FREE DEMO FORM SUBMISSION */
+
 const demoForm = document.getElementById("demoForm");
-if (demoForm) {
+
+if (demoForm && !demoForm.hasAttribute("action")) {
     demoForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = document.getElementById("studentName").value;
-        const phone = document.getElementById("studentPhone").value;
-        const studentClass = document.getElementById("studentClass").value;
-        const subject = document.getElementById("studentSubject").value;
-        const message = document.getElementById("studentMessage").value;
-        const text =
-            `🎓 *New Free Demo Request*
-👤 Student Name: ${name}
-📱 Mobile Number: ${phone}
-🏫 Class: ${studentClass}
-📚 Subject: ${subject}
-💬 Message:
-${message}`;
-        const whatsappURL =
-            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
-        window.open(whatsappURL, "_blank");
+
+        const text = `🎓 New Free Demo Request
+Student Name: ${document.getElementById("studentName").value}
+Mobile: ${document.getElementById("studentPhone").value}
+Class: ${document.getElementById("studentClass").value}
+Subject: ${document.getElementById("studentSubject").value}
+Message: ${document.getElementById("studentMessage").value}`;
+
+        window.open(
+            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`,
+            "_blank"
+        );
+
         demoForm.reset();
         document.getElementById("demoModal").style.display = "none";
     });
