@@ -297,29 +297,37 @@ topperCards.forEach(card => {
 /* =====================================================
             VNSAT FORM SUBMIT TO WHATSAPP
 ===================================================== */
-const vnsatForm = document.getElementById("vnsatForm");
-if (vnsatForm) {
-    vnsatForm.addEventListener("submit", function (e) {
+/* =====================================================
+            CONTACT FORM SUBMIT TO WHATSAPP
+===================================================== */
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = document.getElementById("vnsatName").value;
-        const phone = document.getElementById("vnsatPhone").value;
-        const school = document.getElementById("vnsatSchool").value;
-        const studentClass = document.getElementById("vnsatClass").value;
-        const course = document.getElementById("vnsatCourse").value;
-        const city = document.getElementById("vnsatCity").value;
-        const message = document.getElementById("vnsatMessage").value;
-        const text =
-            `🏆 *VNSAT REGISTRATION*
+
+        const name = document.getElementById("contactName").value.trim();
+        const phone = document.getElementById("contactPhone").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const subject = document.getElementById("contactSubject").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        const text = `📩 *New VidhyaNation Enquiry*
+
 👤 Name: ${name}
 📱 Mobile: ${phone}
-🏫 School: ${school}
-🎓 Class: ${studentClass}
-📚 Program: ${course}
-📍 City: ${city}
-💬 Message: ${message}`;
-        const whatsappURL =
-            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`;
-        window.open(whatsappURL, "_blank");
+📧 Email: ${email || "Not provided"}
+📚 Subject: ${subject || "Not specified"}
+
+💬 Message:
+${message || "Not provided"}`;
+
+        window.open(
+            `https://wa.me/919171505292?text=${encodeURIComponent(text)}`,
+            "_blank",
+            "noopener,noreferrer"
+        );
     });
 }
 window.addEventListener('load', () => {
