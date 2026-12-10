@@ -1,5 +1,5 @@
 /* =====================================================
-   VIDYANATION ACADEMY 2.0
+   VIDHYANATION ACADEMY 2.0
    STYLE.CSS - PART 1
 ===================================================== */
 /* RESET */
@@ -2986,4 +2986,43 @@ form select option {
     #cursor-glow {
         display: none !important;
     }
+}
+/* RESULTS PAGE - ACHIEVERS HEADING */
+
+#hall-of-fame .achievers-heading {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+#hall-of-fame .achievers-heading > span {
+    display: block;
+    color: #FBBF24;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+#hall-of-fame .achievers-heading h2 {
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+#hall-of-fame .achievers-heading h2 span {
+    color: #FBBF24;
+}
+
+#hall-of-fame .achievers-heading p {
+    color: #e0d6dc;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
 }

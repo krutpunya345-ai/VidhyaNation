@@ -1,5 +1,5 @@
 /* ==========================================================
-            VIDYANATION ACADEMY
+            VIDHYANATION ACADEMY
             PREMIUM SCRIPT.JS
 ========================================================== */
 document.addEventListener("DOMContentLoaded", () => {
