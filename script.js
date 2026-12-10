@@ -313,7 +313,7 @@ if (contactForm) {
         const subject = document.getElementById("contactSubject").value.trim();
         const message = document.getElementById("contactMessage").value.trim();
 
-        const text = `📩 *New VidhyaNation Enquiry*
+        const text = `📩 *New VIDHYANATION Enquiry*
 
 👤 Name: ${name}
 📱 Mobile: ${phone}
