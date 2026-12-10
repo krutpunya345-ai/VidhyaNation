@@ -29,10 +29,11 @@
 <header>
     <nav class="navbar">
         <a href="index.html" class="logo-area">
-           <img src="assets/images/logo.webp"
+          <img src="assets/images/logo.webp"
      alt="VidhyaNation Logo"
      width="58"
-     height="58">
+     height="37"
+     style="height: auto;">
             <div>
                 <h1>VidhyaNation</h1>
                 <span>Commerce Academy</span>
@@ -135,15 +136,63 @@
                     <span>VidhyaNation Academy</span>
                 </h3>
             </div>
-            <div class="map-container">
-                <iframe
-                    title="VidhyaNation Academy Location on Google Maps"
-                    src="https://www.google.com/maps?q=VidhyaNation+Academy+Shanti+Kunj+Krishi+Vihar+Colony+Road+Tilak+Nagar+Indore+452018&output=embed"
-                    width="600" height="450" style="border:0; border-radius:25px;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-        </section>
+       <div class="map-container">
+
+    <button
+        type="button"
+        style="width:100%; min-height:450px;
+               background:#210c18;
+               color:#FBBF24;
+               border:1px solid #FBBF24;
+               border-radius:25px;
+               font:inherit;
+               cursor:pointer;
+               padding:25px;"
+        onclick="
+            const map = document.getElementById('academyMap');
+            map.src = map.dataset.src;
+            map.hidden = false;
+            map.style.display = 'block';
+            this.hidden = true;
+            this.style.display = 'none';
+        ">
+
+        <strong style="font-size:24px;">
+            Visit VidhyaNation Academy
+        </strong>
+
+        <br><br>
+
+        Indore, Madhya Pradesh
+
+        <br><br>
+
+        <span style="background:#FBBF24;
+                     color:#210c18;
+                     padding:12px 24px;
+                     border-radius:30px;
+                     display:inline-block;
+                     font-weight:600;">
+            Load Google Maps
+        </span>
+
+    </button>
+
+    <iframe
+        id="academyMap"
+        hidden
+        title="VidhyaNation Academy Location on Google Maps"
+        data-src="https://www.google.com/maps?q=VidhyaNation+Academy+Shanti+Kunj+Krishi+Vihar+Colony+Road+Tilak+Nagar+Indore+452018&output=embed"
+        width="600"
+        height="450"
+        style="width:100%; border:0; border-radius:25px; display:none;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+</div>
+</section>
         <!-- =====================================================
                 CONTACT FORM & QUICK ACTIONS
 ===================================================== -->
