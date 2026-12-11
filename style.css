@@ -3026,3 +3026,13 @@ form select option {
     max-width: 800px;
     margin: 0 auto;
 }
+/* Navbar Brand Colour */
+.navbar .logo-area h1,
+.navbar .logo-area h2 {
+    color: #ffffff !important;
+}
+/* Maroon Navbar Across All Pages */
+header,
+.navbar {
+    background: #350B1B !important;
+}
