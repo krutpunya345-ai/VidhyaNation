@@ -3036,3 +3036,14 @@ header,
 .navbar {
     background: #350B1B !important;
 }
+/* Centre Success Card on Results Page */
+.success-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-message .cta-box {
+    margin-left: auto;
+    margin-right: auto;
+}
