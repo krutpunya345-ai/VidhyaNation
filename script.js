@@ -3,82 +3,101 @@
             PREMIUM SCRIPT.JS
 ========================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+    const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
     /* ======================================================
                     FAQ ACCORDION
     ====================================================== */
-    const faqItems = document.querySelectorAll(".faq-item");
-    faqItems.forEach((item, index) => {
-        // Alternate animation direction
-        if (index % 2 === 0) {
-            item.classList.add("from-left");
-        } else {
-            item.classList.add("from-right");
-        }
-       const button = item.querySelector(".faq-question");
-if (!button) return;
-button.addEventListener("click", (e) => {
-            // Close all other FAQs
-            faqItems.forEach((other) => {
-                if (other !== item) {
-                    other.classList.remove("active");
-                }
-            });
-            // Toggle current FAQ
-            item.classList.toggle("active");
-            /* ===============================
-                    GOLD RIPPLE EFFECT
-            =============================== */
-            if (window.innerWidth > 768) {
+    
+const faqItems = document.querySelectorAll(".faq-item");
 
-    const ripple = document.createElement("span");
+function setFaqState(item, expanded) {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
 
-    ripple.classList.add("ripple");
+    item.classList.toggle("active", expanded);
 
-    const rect = item.getBoundingClientRect();
+    if (button) {
+        button.setAttribute("aria-expanded", String(expanded));
+    }
 
-    ripple.style.left =
-        (e.clientX - rect.left) + "px";
+    if (answer) {
+        answer.setAttribute("aria-hidden", String(!expanded));
+    }
+}
 
-    ripple.style.top =
-        (e.clientY - rect.top) + "px";
+faqItems.forEach((item, index) => {
 
-    item.appendChild(ripple);
+    item.classList.add(
+        index % 2 === 0 ? "from-left" : "from-right"
+    );
 
-    setTimeout(() => {
-        ripple.remove();
-    }, 700);
-            }
-          
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+
+    if (!button || !answer) return;
+
+    if (!answer.id) {
+        answer.id = `faq-answer-${index + 1}`;
+    }
+
+    button.setAttribute("aria-controls", answer.id);
+
+    setFaqState(item, item.classList.contains("active"));
+
+    button.addEventListener("click", (e) => {
+
+        const shouldOpen = !item.classList.contains("active");
+
+        faqItems.forEach(other => {
+            setFaqState(other, false);
         });
+
+        setFaqState(item, shouldOpen);
+
+        // Preserve desktop gold ripple effect
+        if (
+            window.innerWidth > 768 &&
+            !prefersReducedMotion &&
+            e.detail > 0
+        ) {
+            const ripple = document.createElement("span");
+
+            ripple.classList.add("ripple");
+            ripple.setAttribute("aria-hidden", "true");
+
+            const rect = item.getBoundingClientRect();
+
+            ripple.style.left =
+                (e.clientX - rect.left) + "px";
+
+            ripple.style.top =
+                (e.clientY - rect.top) + "px";
+
+            item.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 700);
+        }
     });
-   
+});
+
     /* ======================================================
             TESTIMONIAL CARD REVEAL
     ====================================================== */
-    const testimonialCards =
-        document.querySelectorAll(".testimonial-card");
-    const testimonialObserver =
-        new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("show");
-                        testimonialObserver.unobserve(entry.target);
-                    }
-                });
-            },
-            {
-                threshold: 0.20
-            }
-        );
-    testimonialCards.forEach((card) => {
-        testimonialObserver.observe(card);
-    });
+  const testimonialCards =
+    document.querySelectorAll(".testimonial-card");
     /* ======================================================
                 OPTIONAL FLOAT EFFECT
     ====================================================== */
- if (window.matchMedia("(min-width: 769px)").matches) {
-
+if (
+    !prefersReducedMotion &&
+    window.matchMedia(
+        "(min-width: 769px) and (hover: hover) and (pointer: fine)"
+    ).matches
+) {
     testimonialCards.forEach((card) => {
 
         card.addEventListener("mousemove", (e) => {
@@ -110,31 +129,47 @@ button.addEventListener("click", (e) => {
 /* =====================================================
             PREMIUM SCROLL REVEAL
 ===================================================== */
-const revealElements = document.querySelectorAll(
-".highlight-card, .feature-card,.testimonial-card, .faq-item");
 
-const revealObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    },
-    {
-        threshold: 0.15
-    }
+const revealElements = document.querySelectorAll(
+    ".highlight-card, .feature-card, .testimonial-card, .faq-item"
 );
-revealElements.forEach((el) => {
-   revealObserver.observe(el);
-});
+
+if (
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+) {
+    revealElements.forEach(el => {
+        el.classList.add("show");
+    });
+} else if (revealElements.length) {
+
+    const revealObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    revealElements.forEach(el => {
+        revealObserver.observe(el);
+    });
+}
+
 /* ======================================================
             PREMIUM COUNTER ANIMATION
 ====================================================== */
 const counters = document.querySelectorAll(".counter");
 
-if (window.innerWidth <= 768) {
+if (
+    window.innerWidth <= 768 ||
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+) {
     counters.forEach(counter => {
         counter.textContent = counter.dataset.target;
     });
@@ -170,23 +205,33 @@ if (window.innerWidth <= 768) {
                 BACK TO TOP
 ====================================================== */
 const backToTop = document.getElementById("backToTop");
-window.addEventListener("scroll", () => {
-    if (!backToTop) return;
-    if (window.scrollY > 300) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
-    }
-});
+
 if (backToTop) {
+
+    function updateBackToTop() {
+        backToTop.classList.toggle(
+            "show",
+            window.scrollY > 300
+        );
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateBackToTop,
+        { passive: true }
+    );
+
+    updateBackToTop();
+
     backToTop.addEventListener("click", () => {
         window.scrollTo({
             top: 0,
-            behavior: "smooth"
+            behavior: prefersReducedMotion
+                ? "instant"
+                : "smooth"
         });
     });
 }
-
 /* =====================================================
                 FREE DEMO MODAL
 ===================================================== */
@@ -276,27 +321,33 @@ if (overlay) {
       TOPPER SCROLL ANIMATION
 ===================================== */
 const topperCards = document.querySelectorAll(".topper-item");
-const topperObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
 
-    entry.target.classList.add("show");
+if (
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+) {
+    topperCards.forEach(card => {
+        card.classList.add("show");
+    });
+} else if (topperCards.length) {
 
-    topperObserver.unobserve(entry.target);
+    const topperObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    topperObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    topperCards.forEach(card => {
+        topperObserver.observe(card);
+    });
 }
-        });
-    },
-    {
-        threshold: 0.15
-    }
-);
-topperCards.forEach(card => {
-    topperObserver.observe(card);
-});
-/* =====================================================
-            VNSAT FORM SUBMIT TO WHATSAPP
-===================================================== */
+
 /* =====================================================
             CONTACT FORM SUBMIT TO WHATSAPP
 ===================================================== */

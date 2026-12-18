@@ -276,8 +276,7 @@ body {
 }
 .hero-content {
     max-width: 900px;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, .3);
-    backdrop-filter: blur(2px);
+    text-shadow: none;
 }
 .hero-logo {
     width: 130px;
@@ -406,7 +405,7 @@ section {
 }
 .highlight-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: 30px;
 }
 .highlight-card {
@@ -496,7 +495,7 @@ section {
 }
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr));
     gap: 30px;
 }
 .feature-card {
@@ -801,20 +800,7 @@ section {
     display: inline-block;
     white-space: nowrap;
 }
-@media (min-width: 769px)
-and (prefers-reduced-motion: no-preference) {
-    .commerce-text {
-        animation: typing 2s steps(16, end);
-    }
-}
-@keyframes typing {
-    from {
-        clip-path: inset(0 100% 0 0);
-    }
-    to {
-        clip-path: inset(0 0 0 0);
-    }
-}
+
 @media (max-width: 768px) {
     .commerce-text {
         animation: none;
@@ -832,7 +818,7 @@ and (prefers-reduced-motion: no-preference) {
 /* Container */
 .testimonial-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,350px), 1fr));
     gap: 30px;
     align-items: stretch;
 }
@@ -1164,6 +1150,7 @@ and (prefers-reduced-motion: no-preference) {
 /* ==========================================================
                 QUESTION
 ========================================================== */
+
 .faq-question {
     width: 100%;
     border: none;
@@ -1172,12 +1159,15 @@ and (prefers-reduced-motion: no-preference) {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    text-align: left;
     padding: 24px 30px;
     color: #ffffff;
     font-size: 20px;
     font-weight: 600;
     transition: .35s;
 }
+
 .faq-question:hover {
     color: #fbbf24;
 }
@@ -1206,6 +1196,7 @@ and (prefers-reduced-motion: no-preference) {
 .faq-icon {
     width: 46px;
     height: 46px;
+    flex-shrink: 0;
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -1290,33 +1281,7 @@ and (prefers-reduced-motion: no-preference) {
         opacity: 0;
     }
 }
-/* ==========================================================
-            SCROLL REVEAL ANIMATION
-========================================================== */
-.faq-item {
-    opacity: 0;
-    transition:
-        transform .8s ease,
-        opacity .8s ease,
-        border-color .45s ease,
-        box-shadow .45s ease;
-}
-/* Left */
-.faq-item.from-left {
-    transform:
-        translateX(-90px);
-}
-/* Right */
-.faq-item.from-right {
-    transform:
-        translateX(90px);
-}
-/* Reveal */
-.faq-item.visible {
-    opacity: 1;
-    transform:
-        translateX(0);
-}
+
 /* ==========================================================
             ACTIVE CARD GLOW
 ========================================================== */
@@ -1382,6 +1347,7 @@ and (prefers-reduced-motion: no-preference) {
 @media(max-width:768px) {
     .faq-question {
         font-size: 17px;
+        text-align: left;
         padding: 20px;
     }
     .faq-answer {
@@ -1639,7 +1605,7 @@ body {
     background: rgba(255, 255, 255, .06);
     color: #ffffff;
     font-size: 1rem;
-    outline: none;
+    
     transition: .3s;
 }
 #demoForm input::placeholder,
@@ -1777,7 +1743,7 @@ body {
 }
 .courses-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,340px), 1fr));
     gap: 35px;
     margin-top: 60px;
 }
@@ -1924,7 +1890,7 @@ body {
 .vnsat-features {
     margin-top: 55px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 25px;
 }
 .vnsat-item {
@@ -2071,7 +2037,7 @@ body {
 .contact-grid {
     margin-top: 60px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 30px;
 }
 .contact-info-card {
@@ -2177,7 +2143,7 @@ body {
     border-radius: 14px;
     padding: 16px;
     color: #ffffff;
-    outline: none;
+    
     font-family: inherit;
 }
 .contact-form-card input::placeholder,
@@ -2220,7 +2186,7 @@ body {
 .social-grid {
     margin-top: 60px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 30px;
 }
 .social-connect-card {
@@ -2316,7 +2282,7 @@ body {
 }
 .achievement-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 30px;
 }
 .achievement-card {
@@ -2354,7 +2320,7 @@ body {
 .topper-grid {
     margin-top: 60px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr));
     gap: 30px;
 }
 .topper-card {
@@ -2584,7 +2550,7 @@ body {
 .topper-gallery {
     margin-top: 60px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr));
     gap: 35px;
 }
 .topper-item {
@@ -2688,7 +2654,7 @@ body {
 }
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 30px;
 }
 .gallery-box {
@@ -2733,7 +2699,7 @@ form select {
     padding: 16px 18px;
     font-size: 17px;
     width: 100%;
-    outline: none;
+    
 }
 #vnsatModal select option,
 .modal select option,
@@ -2941,9 +2907,6 @@ form select option {
         filter:none !important;
     }
 }
-.hero-content{
-    text-shadow:none;
-}
 @media(max-width:768px){
     .demo-modal{
         backdrop-filter:none;
@@ -2958,7 +2921,6 @@ form select option {
         animation: none;
     }
 }
-
 /* PERMANENT DESKTOP PERFORMANCE OPTIMIZATION */
 
 @media (min-width: 769px) {
@@ -3046,4 +3008,71 @@ header,
 .success-message .cta-box {
     margin-left: auto;
     margin-right: auto;
+}
+/* ACCESSIBLE KEYBOARD FOCUS */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #FFD95A;
+    outline-offset: 4px;
+}
+
+.faq-question:focus-visible {
+    outline-offset: -4px;
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .hero-words .word,
+    .hero-words .separator,
+    .testimonial-card,
+    .topper-item,
+    .faq-item {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .commerce-text {
+        clip-path: none !important;
+    }
+
+    .highlight-card:hover,
+    .feature-card:hover,
+    .glass-card:hover,
+    .course-card:hover,
+    .testimonial-card:hover,
+    .faq-item:hover,
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .demo-btn:hover {
+        transform: none !important;
+    }
+}
+/* NON-INTERACTIVE DECORATIVE ELEMENTS */
+
+.animated-background,
+.faq-item::before,
+.faq-item::after,
+.testimonial-card::before,
+.faq-section::before,
+.faq-section::after,
+.hero::before {
+    pointer-events: none;
 }
