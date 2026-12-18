@@ -166,7 +166,7 @@ if (
 const counters = document.querySelectorAll(".counter");
 
 if (
-   window.matchMedia("(max-width: 768px)").matches ||
+    window.innerWidth <= 768 ||
     prefersReducedMotion ||
     !("IntersectionObserver" in window)
 ) {
