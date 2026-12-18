@@ -43,16 +43,19 @@
     <!-- Main Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contact-footer.css">
-
-    <!-- Google Fonts -->
+<!-- Google Fonts: Non-blocking loading -->
+<link rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Cormorant+Garamond:wght@500;600;700&amp;display=optional"
+    onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Cormorant+Garamond:wght@500;600;700&amp;display=optional">
-
+</noscript>
     <!-- Font Awesome -->
     <link rel="preload" as="style"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         onload="this.onload=null;this.rel='stylesheet'">
-
     <noscript>
         <link rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
