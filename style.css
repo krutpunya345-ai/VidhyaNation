@@ -1904,7 +1904,7 @@ body {
     transform: translateY(-8px);
     border-color: #FBBF24;
 }
-.vnsat-item i {
+.vnsat-item i, .vnsat-item .vn-icon {
     font-size: 42px;
     color: #FBBF24;
     margin-bottom: 18px;
@@ -1958,7 +1958,7 @@ body {
     justify-content: center;
     align-items: center;
 }
-.journey-icon i {
+.journey-icon i, .journey-icon .vn-icon {
     font-size: 34px;
     color: #2b0900;
 }
@@ -2079,7 +2079,7 @@ body {
     background: linear-gradient(135deg, #FFD95A, #F59E0B);
     margin-bottom: 22px;
 }
-.contact-info-icon i {
+.contact-info-icon i, .contact-info-icon .vn-icon {
     color: #2b0900;
     font-size: 30px;
 }
@@ -2262,7 +2262,7 @@ body {
         width: 60px;
         height: 60px;
     }
-    .contact-info-icon i {
+    .contact-info-icon i, .contact-info-icon .vn-icon {
         font-size: 24px;
     }
     .social-connect-card i {
