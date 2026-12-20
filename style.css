@@ -731,7 +731,7 @@ section {
     transform:
         translate(-50%, -50%);
     z-index: -1;
-    filter: blur(20px);
+   
 }
 .particle {
     position: absolute;
@@ -982,7 +982,6 @@ section {
             transparent 70%);
     left: -150px;
     top: -120px;
-    filter: blur(40px);
     animation: floatGlowTestimonial 10s infinite alternate;
 }
 @keyframes floatGlowTestimonial {
@@ -1022,7 +1021,6 @@ section {
     border-radius: 50%;
     top: -140px;
     left: -120px;
-    filter: blur(40px);
     background:
         radial-gradient(circle,
             rgba(251, 191, 36, .18),
@@ -1335,12 +1333,7 @@ section {
         opacity: .4;
     }
 }
-/* ==========================================================
-            SOFT BREATHING EFFECT
-========================================================== */
-.faq-container:hover .faq-item:not(:hover) {
-    filter: brightness(.93);
-}
+
 /* ==========================================================
             MOBILE
 ========================================================== */
@@ -1477,37 +1470,7 @@ body {
         right: 20px;
     }
 }
-/* =====================================================
-                CURSOR GLOW
-===================================================== */
-#cursor-glow {
-    position: fixed;
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    background:
-        radial-gradient(circle,
-            rgba(251, 191, 36, .12),
-            transparent 70%);
-    filter: blur(35px);
-    transform:
-        translate(-50%, -50%);
-    transition:
-        left .08s linear,
-        top .08s linear;
-}
-@media(max-width:768px){
-    #cursor-glow{
-        display:none;
-    }
-}
-@media(max-width:900px) {
-    .nav-links {
-        display: none;
-    }
-}
+
 /* =========================================================
                 FREE DEMO MODAL
 ========================================================= */
@@ -2312,7 +2275,8 @@ body {
     border-color: #FBBF24;
     box-shadow: 0 20px 45px rgba(251, 191, 36, .12);
 }
-.achievement-card i {
+.achievement-card i,
+.achievement-card .vn-icon {
     font-size: 48px;
     color: #FBBF24;
     margin-bottom: 18px;
@@ -2683,7 +2647,7 @@ body {
     border-color: #FBBF24;
     box-shadow: 0 15px 35px rgba(251, 191, 36, .15);
 }
-.gallery-box i {
+.gallery-box i, .gallery-box .g-icon {
     font-size: 48px;
     color: #FBBF24;
     margin-bottom: 20px;
@@ -3101,3 +3065,11 @@ textarea:focus-visible,
     vertical-align: -0.125em;
     flex-shrink: 0;
 }
+.navbar, .highlight-card, .glass-card, .feature-card, .testimonial-card,
+.faq-item, .course-card, .cta-box, .contact-info-card, .contact-form-card,
+.social-connect-card, .vnsat-container, .performance-card, .achievement-card,
+.gallery-box, .journey-card, .quick-action-card, .topper-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+body:has(.animated-background) { background: #0c0814; }

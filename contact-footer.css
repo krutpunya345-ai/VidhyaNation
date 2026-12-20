@@ -52,8 +52,6 @@
 .contact-card{
     position:relative;
     background:rgba(255,255,255,.07);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
     border:1px solid rgba(255,255,255,.10);
     border-radius:28px;
     padding:42px;
@@ -99,11 +97,7 @@
     flex-direction:column;
     justify-content:center;
     align-items:flex-start;
-
     background:rgba(255,255,255,.07);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-
     border:1px solid rgba(255,255,255,.10);
     border-radius:28px;
 
@@ -494,8 +488,6 @@
 }
 .social-card{
     background:rgba(255,255,255,.06);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
     border:1px solid rgba(255,255,255,.08);
     border-radius:28px;
     padding:40px;
@@ -806,4 +798,11 @@
         -webkit-backdrop-filter: none;
         background: rgba(255,255,255,.08);
     }
+}
+.navbar, .highlight-card, .glass-card, .feature-card, .testimonial-card,
+.faq-item, .course-card, .cta-box, .contact-info-card, .contact-form-card,
+.social-connect-card, .vnsat-container, .performance-card, .achievement-card,
+.gallery-box, .journey-card, .quick-action-card, .topper-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }

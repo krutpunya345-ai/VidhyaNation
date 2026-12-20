@@ -99,32 +99,24 @@ if (
     ).matches
 ) {
     testimonialCards.forEach((card) => {
-
-        card.addEventListener("mousemove", (e) => {
-
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const rotateY =
-                ((x / rect.width) - 0.5) * 10;
-
-            const rotateX =
-                ((y / rect.height) - 0.5) * -10;
-
-            card.style.transform =
-                `perspective(900px)
-                 rotateX(${rotateX}deg)
-                 rotateY(${rotateY}deg)
-                 translateY(-8px)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-        });
-
+       let ticking = false;
+card.addEventListener("mousemove", (e) => {
+    if (ticking) return;
+    ticking = true;
+    const cx = e.clientX, cy = e.clientY;
+    requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const rotateY = (((cx - rect.left) / rect.width) - 0.5) * 10;
+        const rotateX = (((cy - rect.top) / rect.height) - 0.5) * -10;
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        ticking = false;
     });
-
+});
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+    });
+});
 }
 /* =====================================================
             PREMIUM SCROLL REVEAL
@@ -381,6 +373,16 @@ ${message || "Not provided"}`;
         );
     });
 }
+document.querySelectorAll('form[target="gform_hidden"]').forEach(form => {
+    form.addEventListener("submit", () => {
+        setTimeout(() => {
+            form.reset();
+            const modal = form.closest(".demo-modal");
+            if (modal) modal.style.display = "none";
+            alert("Thank you! We will contact you shortly.");
+        }, 500);
+    });
+});
 window.addEventListener('load', () => {
     document.documentElement.classList.add('loaded');
 });
