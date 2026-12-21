@@ -39,12 +39,22 @@
     <!-- Resource Connections -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2">
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
 
     <!-- Google Fonts -->
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=optional">
+        <!-- Google Fonts (non-blocking) -->
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=optional"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=optional">
+    </noscript>
     <!-- Favicon -->
     <link rel="icon" type="image/webp"
         href="assets/images/favicon.webp">
@@ -111,34 +121,34 @@
             workshops, student achievements and academy events.
             Stay connected as we continue building unforgettable memories.
         </p>
-        <div class="gallery-grid">
+                <div class="gallery-grid">
             <div class="gallery-box">
-                <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">🏫</span>
                 <h3>Classroom Moments</h3>
                 <p>Coming Soon</p>
             </div>
             <div class="gallery-box">
-                <i class="fas fa-trophy" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">🏆</span>
                 <h3>Student Achievements</h3>
                 <p>Coming Soon</p>
             </div>
             <div class="gallery-box">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">🎓</span>
                 <h3>Workshops</h3>
                 <p>Coming Soon</p>
             </div>
             <div class="gallery-box">
-                <i class="fas fa-users" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">👥</span>
                 <h3>Seminars</h3>
                 <p>Coming Soon</p>
             </div>
             <div class="gallery-box">
-                <i class="fas fa-camera" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">📷</span>
                 <h3>Campus Events</h3>
                 <p>Coming Soon</p>
             </div>
             <div class="gallery-box">
-                <i class="fas fa-star" aria-hidden="true"></i>
+                <span class="g-icon" aria-hidden="true">⭐</span>
                 <h3>Special Moments</h3>
                 <p>Coming Soon</p>
             </div>
