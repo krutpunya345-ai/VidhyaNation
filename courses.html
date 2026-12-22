@@ -63,9 +63,8 @@
         href="assets/images/favicon.webp">
 
     <!-- Background Image -->
-    <link rel="preload" as="image"
-        href="assets/images/background-website.webp"
-        fetchpriority="high">
+        <link rel="preload" as="image" href="assets/images/background-website.webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/background-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
 
 </head>
 <body>
@@ -634,14 +633,10 @@
         <p>
             Win scholarships of up to 80% based on your performance.
         </p>
-      
-
-<form id="vnsatForm"
- target="gform_hidden"
-   
- /forms/d/e/1FAIpQLScPDopATMeLr58HHIoXkmJVjTEQ4mthk85KHP-1zJTKf9VE4g/formResponse"
+      <form id="vnsatForm"
+        target="gform_hidden"
+        action="https://docs.google.com/forms/d/e/1FAIpQLScPDopATMeLr58HHIoXkmJVjTEQ4mthk85KHP-1zJTKf9VE4g/formResponse"
     method="POST">
-
     <input
         type="text"
         id="vnsatName"
